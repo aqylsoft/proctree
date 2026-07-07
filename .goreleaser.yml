@@ -59,25 +59,9 @@ changelog:
 
 release:
   github:
-    # TODO: Replace YOUR_USERNAME with your GitHub username
-    owner: YOUR_USERNAME
+    owner: "{{ .Env.GITHUB_REPOSITORY_OWNER }}"
     name: proctree
   draft: false
   prerelease: auto
   name_template: "{{.ProjectName}} v{{.Version}}"
 
-brews:
-  - name: proctree
-    # TODO: Replace YOUR_USERNAME with your GitHub username
-    repository:
-      owner: YOUR_USERNAME
-      name: homebrew-proctree
-      token: "{{ .Env.HOMEBREW_TAP_GITHUB_TOKEN }}"
-    directory: Formula
-    homepage: "https://github.com/YOUR_USERNAME/proctree"
-    description: "Interactive process tree viewer and manager for Linux/macOS"
-    license: "MIT"
-    install: |
-      bin.install "proctree"
-    test: |
-      system "#{bin}/proctree", "--help"

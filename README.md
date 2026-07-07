@@ -1,10 +1,6 @@
 # proctree
 
-Interactive process tree viewer and manager for Linux/macOS.
-
-![CI](https://github.com/YOUR_USERNAME/proctree/workflows/CI/badge.svg)
-[![Go Report Card](https://goreportcard.com/badge/github.com/YOUR_USERNAME/proctree)](https://goreportcard.com/report/github.com/YOUR_USERNAME/proctree)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+Interactive TUI process manager with memory tracking and category filtering.
 
 ## Features
 
@@ -18,13 +14,6 @@ Interactive process tree viewer and manager for Linux/macOS.
 
 ## Installation
 
-### Homebrew (macOS/Linux)
-
-```bash
-brew tap YOUR_USERNAME/proctree
-brew install proctree
-```
-
 ### From Source
 
 ```bash
@@ -33,7 +22,7 @@ go install github.com/YOUR_USERNAME/proctree/cmd/proctree@latest
 
 ### Download Binary
 
-Download the latest release from the [releases page](https://github.com/YOUR_USERNAME/proctree/releases).
+Download from [Releases](../../releases).
 
 ## Usage
 
@@ -74,25 +63,18 @@ sudo proctree
 ## Building
 
 ```bash
-# Build
-make build
-
-# Run tests
-make test
-
-# Run linter
-make lint
-
-# Install locally
-make install
+make build    # Build binary
+make test     # Run tests
+make lint     # Run go vet
+make install  # Install to /usr/local/bin
 ```
 
 ## Requirements
 
 - Go 1.23+
 - Linux or macOS
-- Root privileges for process management features
+- Root privileges for process management
 
 ## License
 
-MIT License - see [LICENSE](LICENSE) for details.
+MIT
