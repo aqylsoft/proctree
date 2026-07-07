@@ -2,19 +2,46 @@ name: Release
 
 on:
   push:
-    tags:
-      - "v*"
+    branches:
+      - master
+      - main
 
 permissions:
   contents: write
 
 jobs:
-  goreleaser:
+  tag-and-release:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+
+      - name: Get latest tag
+        id: get_tag
+        run: |
+          latest_tag=$(git describe --tags --abbrev=0 2>/dev/null || echo "v0.0.0")
+          echo "latest=$latest_tag" >> $GITHUB_OUTPUT
+
+      - name: Calculate next version
+        id: next_version
+        run: |
+          latest="${{ steps.get_tag.outputs.latest }}"
+          # Remove 'v' prefix
+          version=${latest#v}
+          # Split into parts
+          IFS='.' read -r major minor patch <<< "$version"
+          # Increment patch version
+          patch=$((patch + 1))
+          next="v${major}.${minor}.${patch}"
+          echo "version=$next" >> $GITHUB_OUTPUT
+
+      - name: Create tag
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git tag ${{ steps.next_version.outputs.version }}
+          git push origin ${{ steps.next_version.outputs.version }}
 
       - name: Set up Go
         uses: actions/setup-go@v5
